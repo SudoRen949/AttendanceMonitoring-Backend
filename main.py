@@ -2,7 +2,7 @@ import os
 import requests
 from flask_cors import CORS
 from dotenv import load_dotenv
-from flask import Flask, request, abort
+from flask import Flask, request, abort, jsonify
 
 print("Hello World")
 
@@ -55,6 +55,14 @@ def delete_path(db_path):
 	)
 	response.raise_for_status()
 	return { "deleted": True }, 200
+
+@app.route("/api/login", methods=["POST"])
+def confirm_pin():
+	data = request.get_data(as_text=True)
+	if data is None:
+		abort(400, "Expected a request body")
+	elif data == "38566849":
+		return jsonify({ "success": True })
 
 if __name__ == "__main__":
 	app.run()
