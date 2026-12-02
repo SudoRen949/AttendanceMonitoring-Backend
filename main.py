@@ -62,7 +62,18 @@ def confirm_pin():
 	if data is None:
 		abort(400, "Expected a request body")
 	elif data == "38566849":
-		return jsonify({ "success": True })
+		return jsonify({
+			"success": True, 
+			"email": "carlangelo.suasola@ustp.edu.ph"
+		})
+
+@app.route("/api/email/send", methods=["GET"])
+def send_to_email():
+	return jsonify({
+		"sid": "service_0m6u75s",
+		"tid": "template_yblv37e",
+		"uid": "N-AY3eWQlOhtidR9h"
+	})
 
 if __name__ == "__main__":
 	app.run()
