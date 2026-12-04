@@ -64,8 +64,21 @@ def confirm_pin():
 	elif data == "38566849":
 		return jsonify({
 			"success": True, 
-			"email": "carlangelo.suasola@ustp.edu.ph"
+			"email": "carlangelo.suasola@ustp.edu.ph",
+			"teacher": "Engr. Carl Angelo Suasola"
 		})
+	elif data == "14426579":
+		return jsonify({
+			"success": True, 
+			"email": "sprinztsiemaye.garrucha@ustp.edu.ph",
+			"teacher": "Engr. Sprinztsie Maye Garrucha"
+		})
+	elif data == "67671431":
+			return jsonify({
+				"success": True, 
+				"email": "catucod.renatojr@gmail.com",
+				"teacher": "Engr. Renato Catucod Jr"
+			})
 
 @app.route("/api/email/send", methods=["GET"])
 def send_to_email():
