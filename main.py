@@ -59,33 +59,29 @@ def delete_path(db_path):
 @app.route("/api/login", methods=["POST"])
 def confirm_pin():
 	data = request.get_data(as_text=True)
+	accounts = [
+		os.environ["ACCOUNT_SUASOLA"],
+		os.environ["ACCOUNT_GARRUCHA"],
+		os.environ["ACCOUNT_CATUCOD"]
+	]
 	if data is None:
 		abort(400, "Expected a request body")
-	elif data == "38566849":
-		return jsonify({
-			"success": True, 
-			"email": "carlangelo.suasola@ustp.edu.ph",
-			"teacher": "Engr. Carl Angelo Suasola"
-		})
-	elif data == "14426579":
-		return jsonify({
-			"success": True, 
-			"email": "sprinztsiemaye.garrucha@ustp.edu.ph",
-			"teacher": "Engr. Sprinztsie Maye Garrucha"
-		})
-	elif data == "67671431":
+	# I've changed the account checking for security reasons
+	for account in accounts:
+		account_token = account.split("|")
+		if data == account_token[0]:
 			return jsonify({
-				"success": True, 
-				"email": "catucod.renatojr@gmail.com",
-				"teacher": "Engr. Renato Catucod Jr"
+				"success": True,
+				"email": account_token[1],
+				"teacher": account_token[2]
 			})
 
 @app.route("/api/email/send", methods=["GET"])
 def send_to_email():
 	return jsonify({
-		"sid": "service_0m6u75s",
-		"tid": "template_yblv37e",
-		"uid": "N-AY3eWQlOhtidR9h"
+		"sid": os.environ["EMAIL_SERVICE_ID"],
+		"tid": os.environ["EMAIL_TEMPLATE_ID"],
+		"uid": os.environ["EMAIL_USER_ID"]
 	})
 
 if __name__ == "__main__":
