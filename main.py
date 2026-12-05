@@ -75,6 +75,7 @@ def confirm_pin():
 				"email": account_token[1],
 				"teacher": account_token[2]
 			})
+	return jsonify({ "success": False })
 
 @app.route("/api/email/send", methods=["GET"])
 def send_to_email():
